@@ -56,6 +56,11 @@ def createTestParticlesAndRoi():
 
 class DendriteGenerator:
 
+    # Seed for the random number generator used when drawing the dendrites.
+    # A fixed seed makes the generated synthetic data reproducible, which is
+    # required for the unit tests to be deterministic.
+    SEED = 0
+
     # IMAGE
     WIDTH = 256
     HEIGHT = 256
@@ -81,6 +86,7 @@ class DendriteGenerator:
     
     
     def next(self):
+        random.seed(self.SEED)
         self.counter = 0
         segmentation = self.createImageWithEmptySegmentation(self.WIDTH, self.HEIGHT, 
                                                         self.CHANNELS, self.SLICES, self.FRAMES)   

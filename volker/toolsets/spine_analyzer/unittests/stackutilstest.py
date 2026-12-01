@@ -121,8 +121,8 @@ class CopyStackToTest(unittest.TestCase):
         lut = LUT(LutLoader.getLut( "glasbey on dark" ), 0, 255)
         HyperstackUtils.copyStackTo(self.stack, self.mask1, 3, 1, overwrite=True, lut=lut)
         HyperstackUtils.copyStackTo(self.stack, self.mask2, 3, 1, overwrite=True, lut=lut)
-        self.stack.setPosition(3, 1, 1) 
-        lut2 = self.stack.getProcessor().getLut()
+        self.stack.setC(3)
+        lut2 = self.stack.getChannelProcessor().getLut()
         self.assertEquals(lut, lut2)
         
 

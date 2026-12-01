@@ -321,6 +321,23 @@ class InstanceSegmentation:
         return results
         
     
+    def measureSpineGeometry(self, frame):
+        """Measure the geodesic diameter and the skeleton length of each spine
+        (label) in the given frame.
+        Answers a dictionary {label: SpineGeometry} where each SpineGeometry has
+        the fields geodesicDiameter and spineLength in the calibrated units of the
+        image, as well as the skeleton path used for the length measurement.
+        The progress of the measurement is reported to the log window.
+        """
+        from fr.cnrs.mri.cialib.spineshape import measureSpineGeometry as measureGeometryOfLabels
+        labels = self.getCopyOfLabelsChannel(frame=frame)
+
+        def reportProgress(index, count, label):
+            IJ.log("  spine %d of %d of frame %d (label %d)" % (index + 1, count, frame, label))
+
+        return measureGeometryOfLabels(labels, reportProgress=reportProgress)
+
+
     def findLabel(self, label, startFrame):
         """Find the first occurence of the given label starting from startFrame
         """

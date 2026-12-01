@@ -61,14 +61,15 @@ class Dendrites:
         """
         self.segmentation = segmentation
         self.elements = {}
+        self.spineGeometry = {}
         self.image = segmentation.image
         self.overlay = self.image.getOverlay()
         self.maxDistanceForTracking = 10
         if not self.overlay:
             self.overlay = Overlay()
             self.image.setOverlay(self.overlay)
+        self.isReading = False
         if self.overlay.size() > 0:
-            self.isReading = False
             self.readFromMetadata()
         
             
@@ -288,7 +289,12 @@ class Dendrites:
     def measure(self):
         measurements = self.getMeasurements()
         for element in self.elements.values():
+            geometryForFrame = self.spineGeometry.get(element.getFrame(), {})
             for spine in element.getSpines().values():
+                geometry = geometryForFrame.get(spine.getLabel())
+                if geometry:
+                    spine.geodesicDiameter = geometry.geodesicDiameter
+                    spine.spineLength = geometry.spineLength
                 values = measurements[measurements.keys()[0]][element.getFrame()][spine.getLabel()]
                 spine.nrOfVoxels = values[0]
                 spine.volume = values[1]
@@ -322,6 +328,10 @@ class Dendrites:
                         spine.volume = values[1]
                         spine.frame = frame
                         spine.resetIntensityMeasurements()
+                        geometry = self.spineGeometry.get(frame, {}).get(label)
+                        if geometry:
+                            spine.geodesicDiameter = geometry.geodesicDiameter
+                            spine.spineLength = geometry.spineLength
                         spines[(label, frame)] = spine
                     else:
                         spine = spines[(label, frame)]
@@ -336,8 +346,43 @@ class Dendrites:
                     intensityMeasurements.skewness =  values[9]
                     spine.addIntensityMeasurements(intensityMeasurements)
         return spines
-        
-    
+
+
+    def measureSpineGeometry(self, showOverlay=False):
+        """Measure the geodesic diameter and the skeleton length of all spines in all
+        frames of the segmentation, and assign the measurements to the spines.
+        If showOverlay is true, the skeleton of each spine is also shown as an overlay
+        roi in the image (any previously added skeleton overlays are removed).
+        The results are stored in self.spineGeometry as a dictionary mapping each frame
+        to a dictionary mapping each label to a SpineGeometry object.
+        """
+        width, height, nChannels, nSlices, nFrames = self.image.getDimensions()
+        from fr.cnrs.mri.cialib import spineshape
+        if showOverlay:
+            spineshape.removeSkeletonOverlays(self.image)
+        self.spineGeometry = {}
+        spinesByLabelAndFrame = {}
+        for element in self.elements.values():
+            for spine in element.getSpines().values():
+                spinesByLabelAndFrame[(spine.getLabel(), element.getFrame())] = spine
+        for frame in range(1, nFrames + 1):
+            IJ.log("Measuring spine geometry: frame %d of %d" % (frame, nFrames))
+            geometryForFrame = self.segmentation.measureSpineGeometry(frame)
+            self.spineGeometry[frame] = geometryForFrame
+            for label, geometry in geometryForFrame.items():
+                spine = spinesByLabelAndFrame.get((label, frame))
+                if spine:
+                    spine.geodesicDiameter = geometry.geodesicDiameter
+                    spine.spineLength = geometry.spineLength
+                if showOverlay and geometry.skeleton:
+                    roi = spineshape.createSkeletonRoi(label, geometry.skeleton, frame)
+                    if roi:
+                        roi.setImage(self.image)
+                        self.overlay.add(roi)
+        if showOverlay:
+            self.image.updateAndDraw()
+
+
     def reportAllSpines(self):
         table = ResultsTable()
         spines = self.measureAllSpines()
@@ -571,7 +616,9 @@ class Spine:
         self.image = image
         self.nrOfVoxels = float('NaN')
         self.volume = float('NaN')
-        self.intensityMeasurement = []
+        self.geodesicDiameter = float('NaN')
+        self.spineLength = float('NaN')
+        self.intensityMeasurements = []
         
         
     def __eq__(self, aSpine):
@@ -600,6 +647,8 @@ class Spine:
         table.addValue("Spine", self.getLabel())
         table.addValue("Nr. of Voxels", self.nrOfVoxels)
         table.addValue("Volume", self.volume)
+        table.addValue("Geodesic Diameter", self.geodesicDiameter)
+        table.addValue("Spine Length", self.spineLength)
         for measurements in self.intensityMeasurements:
             measurements.addToReport(table)
     
