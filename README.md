@@ -16,7 +16,7 @@ ImageJ macros and scripts written at the imaging facility MRI. Have a look at th
 <img align='right'  src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/e7e55b9a-575c-4ab3-8336-ffb770976221" height='100'/> The tool uses the Directionality plugin to measure the main direction of the structures in the image and the dispersion. It is used in this context to analyze to which degree the muscles in the image are vertically aligned. The tool allows to run the Directionality plugin in batch-mode on a series of images. The direction-histograms and the measurements are exported as csv-files. 
 ####   [Analyze_Calcium_Signals_In_Spines](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/Analyze_Calcium_Signals_In_Spines)
 
-<img align='right' src="http://dev.mri.cnrs.fr/attachments/download/2063/time-series.gif" height='100'/> Analyze calcium signals in dendritic spines. The images consist of time-series of calcium signals. Each image contains a selection that marks the point of stimulation. The tool finds the region to analyze close to the point of stimulation. It measures the intensity of the calcium signal in the whole region of interest and in the segmented spots. 
+<img align='right' src="https://github.com/user-attachments/assets/d7e41648-c120-4448-ba2e-59e551866b73" height='100'/> Analyze calcium signals in dendritic spines. The images consist of time-series of calcium signals. Each image contains a selection that marks the point of stimulation. The tool finds the region to analyze close to the point of stimulation. It measures the intensity of the calcium signal in the whole region of interest and in the segmented spots. 
 ####   [Analyze_Cardiomyocytes](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/Analyze_Cardiomyocytes)
 
 <img  align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/55a69edb-61cf-4374-bb8f-200885ab2b43" height='100'/> Analyze images from second harmonics microscopy of cardiac muscle cells (cardiomyocytes). The tool measures the length of the sarcomeres using the FFT of the image and the degree of organization of the sarcomeres by using the dispersion provided by the Directonality command of FIJI. Although the input images can be stacks only the middle slice is used for the analysis. 
@@ -28,7 +28,7 @@ ImageJ macros and scripts written at the imaging facility MRI. Have a look at th
 <img  align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/1b1504d3-7a49-4105-84fd-076e11c43f76" height='100'/> This tool allows to analyze morphological characteristics of complex roots. While for young roots the root system architecture can be analyzed automatically, this is often not possible for more developed roots. The tool is inspired by the Sholl analysis used in neuronal studies. The tool creates a binary mask and the Euclidean Distance Transform from the input image. It then allows to draw concentric circles around a base point and to extract measures on or within the circles. Instead of circles, which present the distance from the base point, horizontal lines can be used, which present the distance in the soil from the base-line.  
 ####   [Analyze Spheroid Cell Invasion In 3D Matrix](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/Analyze-Spheroid-Cell-Invasion-In-3D-Matrix)
 
-<img align='right' src="https://dev.mri.cnrs.fr/attachments/download/2021/cell_invasion.gif" height='100'/> The tool allows to measure the area of the invading spheroïd in a 3D cell invasion assay. It can also count and measure the area of the nuclei within the speroïd.  
+<img align='right' src="https://github.com/user-attachments/assets/718ee44f-76a5-4eb2-9c6e-2e8bd7276e48" height='100'/> The tool allows to measure the area of the invading spheroïd in a 3D cell invasion assay. It can also count and measure the area of the nuclei within the speroïd.  
 ####   [Analyse Spots Per Protoplast](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/Analyse-Spots-Per-Protoplast)
 
 <img  align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/82fa2ab8-1a5e-4f9f-921d-46615f15fec0" height='100'/> The tool counts the spots per protoplast. If a third channel is provided it is used to filter out detected protoplasts that do not have exactly one nucleus. 
@@ -44,6 +44,9 @@ ImageJ macros and scripts written at the imaging facility MRI. Have a look at th
 ####   [Count Axonal Projections Tool](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/Count-Axonal-Projections-Tool)
 
 <img align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/cb5ae67b-52a0-4dcc-9402-7bc8e7162498" height='100'/> Count the number of axonal projections that cross a given line. The tool detects and counts the maxima along a line-selection, for example a segmented line. 
+####   [Count Cells in Boyden Chamber](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/tree/master/clement/macros/nCells-boyden#count-cells-in-boyden-chamber)
+
+This macro counts cells in a Boyden chamber, even though pores are stained with the same dye as the cells.
 ####   [Count Satellites Tool](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/Count_Satellites_Tool)
 
 <img align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/71d7ca0e-36b5-425e-8d50-6c3754c5b6e1" height='100'/> The tool detects and counts the neurons and the neurons with satellite cells. 
@@ -56,6 +59,9 @@ ImageJ macros and scripts written at the imaging facility MRI. Have a look at th
 ####   [MRI Dynamic Zones Analyzer](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/MRI_Dynamic_Zones_Analyzer)
 
 <img align='right' src="https://dev.mri.cnrs.fr/attachments/download/2640/active_zones.gif" height='100'/> Find and segment zones in which the intensity changes over time. Classify the zones into zones with increasing, decreasing, constant, u-shaped and n-shapes intensity profiles.  
+####   [Export series from multi‐series images](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/Export-series-from-multi%E2%80%90series-images)
+
+The macro exports the images of a selected series from multi-series image files.
 ####   [MRI_Fibrosis_Tool](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/MRI_Fibrosis_Tool) 
 
 <img align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/020df5c3-4a25-49e6-9268-ffd12463bbaa" height='100'/> Measure the relative area of sirius red stained fibrosis. The tool uses the colour deconvolution plugin from Gabriel Landini. 
@@ -67,7 +73,7 @@ ImageJ macros and scripts written at the imaging facility MRI. Have a look at th
 <img align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/4d912e4c-c54f-4724-b9ca-631482d9930b" height='100'/> Calculate the area-fraction of the image filled with (septin) filaments.
 ####   [FLIM FRET_Volume_Tool](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/FLIM-FRET_Volume_Tool)
 
-<img align='right' src="https://dev.mri.cnrs.fr/attachments/download/2200/Movie.gif" height='100'/> The tool measures in FLIM-FRET images, for each cell, the total volume of the cell and the volume occupied by values in a given range. It displays the positions of the values in the range in a result image. 
+<img align='right' src="https://github.com/user-attachments/assets/085b587f-f523-47a7-9350-405d74cbb11e" height='100'/> The tool measures in FLIM-FRET images, for each cell, the total volume of the cell and the volume occupied by values in a given range. It displays the positions of the values in the range in a result image. 
 ####   [Foci-Per-Nucleus-Tool](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/Foci-Per-Nucleus-Tool)
 
 <img align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/73c0794b-c475-4512-8bed-0b396013022c" height='100'/> The tool detects, counts and measures the foci per nucleus. It reports the number of small, medium sized and big fosci per nucleus. It also measures the area and mean intensity of the nuclei. 
@@ -86,19 +92,30 @@ ImageJ macros and scripts written at the imaging facility MRI. Have a look at th
 #### [Intensity Ratio Nuclei Cytoplasm Tool](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/Intensity-Ratio-Nuclei-Cytoplasm-Tool)
 
 <img align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/7340d927-cc85-4b88-91d0-7b1eb6c92bfb" height='100'/> The tool calculates the ratio of the intensity in the nuclei and the cytoplasm. It needs two images as input: the cytoplasm channel and the nuclei channel. The nuclei channel is used to segment the nuclei. The measurements are made in the cytoplasm channel after the background intensity has been corrected. 
+#### [Kinetochore Analyzer](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/Kinetochore-Analyzer)
+
+<img  align='right' height="100" alt="kinetochores" src="https://github.com/user-attachments/assets/b5beaa30-27db-4de0-b840-992918145ad4" /> Segment kinetochores in yeast cells and measure the co-occurence with a molecule in a different fluorescent channel.
+#### [Lipid Droplets Tool](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/Lipid-Droplets-Tool)
+
+<img align='right' src="https://github.com/user-attachments/assets/9e4d0d69-4230-4a69-b7e2-0d1cf7eaac35" height='100'/> The Lipid Droplets Tool helps to segment lipid droplets marked with BODIPY.
 ####   [Measure_Border_And_Spots_Tool](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/Measure_Border_And_Spots_Tool)
 
 <img align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/c8e40b77-8bb8-4ab0-ae66-9ce884528a83" height='100'/> The tool counts the number of spots (foci) per nucleus and measures the intensity, form, size and position of the spots. It also optionally measures the intensity in the membrane of the nucleus. 
 ####   [Measure Intensity Without Spots](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/Measure-Intensity-Without-Spots)
 
 <img align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/39aae8aa-b3d5-46a3-9e7b-fba31d19c053" height='100'/> Measure the signal in a channel in areas defined by the stained nuclei in another channel. Remove the bright spots when measuring the signal. 
-
-####   [MRI Neurite Analyzer](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/MRI_Neurite_Analyzer)
-
-<img align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/d475988c-e939-4a3d-9fa9-1f213b2bf060" height='100'/> The toolset helps to segment neurites, measure the distances on the neurites to the closest soma, assign each neurite to a soma and to measure the FISH-signal on the neurites.
 ####   [Measure_Nuclei_And_Membranes](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/Measure_Nuclei_And_Membranes_Tool)
 
 <img align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/d7dcc245-8adc-45a5-8387-6488b2c5fbab" height='100'/> The tool measures the membranes and nuclei, of cells segmented with cellpose, in all channels but the nuclei-channel.
+####   [Multiple-Co-Occurrences](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/tree/master/clement/macros/multiple-co-occurences#multiple-co-occurrences)
+
+This set of scripts aims to segment blobs/spots in 3D over several channels (with LabKit) Then, co-occurences are processed in all combinations of channels. 
+####   [MRI Neurite Analyzer](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/MRI_Neurite_Analyzer)
+
+<img align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/d475988c-e939-4a3d-9fa9-1f213b2bf060" height='100'/> The toolset helps to segment neurites, measure the distances on the neurites to the closest soma, assign each neurite to a soma and to measure the FISH-signal on the neurites.
+####   [Peaks in yeasts](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/tree/master/clement/macros/peaks-yeast-profile#readme)
+
+This macro is meant to detect peaks of intensity within yeasts radial profiles. 
 ####   [Phase Contrast Cell Analysis Tool (Trainable WEKA Segmentation)](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/Phase-Contrast-Cell-Analysis-Tool-%28Trainable-WEKA-Segmentation%29)
 
 <img align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/9ce4400a-d5d2-4ecd-a3e7-692dc15dba43" height='100'/> The tool allows to segment cells in non fluorescent microscopy images using the trainable WEKA segmentation. It allows to run a preprocessing that crops and converts images, to apply a classifier created with the Trainable Weka Segmentation plugin to a folder containing images and to open the images in a folder as a stack in the "Trainable Weka Segmentation plugin" to create a classifier. 
@@ -111,6 +128,12 @@ ImageJ macros and scripts written at the imaging facility MRI. Have a look at th
 ####   [MRI_Root_Hair_Tools](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/MRI_Root_Hair_Tools)
 
 <img align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/6ea28ca3-9094-46aa-9912-95fb3b007b03" height='100'/> The tool allows to measure the diameter of the root and the density of the root hair. 
+####   [Signal repartition bacilli](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/tree/master/clement/macros/signal-rep-bacilli#signal-repartition-bacilli)
+
+This toolset is meant to analyze the distribution of the signal in bacilli. We want to know if it is:
+ * Uniformly spread in the whole bacteria
+ * Only focused on the membrane area
+ *  Only focused in the center area
 ####   [Skin_Tools](https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/wiki/Skin-Tools)
 
 <img align='right' src="https://github.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/assets/7602420/bdfd60a1-de2d-4974-8831-a7561f694112" height='100'/> The Skin Tools allow to analyze masks of skin tissue that touch the right and left border of the image. The length of the lower border line is measured. For each extremum on the lower border line of the mask the length of a vertical line across the mask is measured. The advanced analysis allows to measure the interdigitation index and the filaggrin thickness. The filaggrin thickness is calculated using a number of random lines perpendicular to the border across the mask.  

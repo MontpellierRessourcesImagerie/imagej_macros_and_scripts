@@ -181,13 +181,17 @@ function downloadImage(url, folder) {
 }
 
 function installOrUpdate() {
-    print("Downloading the updater...");
-    updateUpdater()
-    setToolInfo();
-    print("Running the updater...");
     scriptsFolder = getDirectory("imagej") + "scripts/";
-    runMacro(scriptsFolder + "mri-updater.py");
-    unsetToolInfo();
+    if (File.exists(scriptsFolder + "mri_updater.py")) {
+        print("Running the updater...");
+        setToolInfo();
+        run("mri updater");   
+        unsetToolInfo();
+    } else {
+        print("Installing the updater...");
+        updateUpdater();  
+        print("Please restart FIJI and press the install/update button again!");
+    }
 }
 
 
@@ -206,9 +210,9 @@ function unsetToolInfo() {
 
 
 function updateUpdater() {
-    updaterContent = File.openUrlAsString("https://raw.githubusercontent.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/master/volker/scripts/mri-updater.py");
+    updaterContent = File.openUrlAsString("https://raw.githubusercontent.com/MontpellierRessourcesImagerie/imagej_macros_and_scripts/master/volker/scripts/mri_updater.py");
     scriptsFolder = getDirectory("imagej") + "scripts/";
-    File.saveString(updaterContent, scriptsFolder + "mri-updater.py");
+    File.saveString(updaterContent, scriptsFolder + "mri_updater.py");
 }
 
 
